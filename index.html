@@ -674,7 +674,11 @@ function refreshLinks() {
     const url = voteUrl(i);
     $('.qr-card', s).dataset.url = url;
     $('.qr', s).innerHTML = qrSvg(url, 'QR code: voting page for question ' + (i + 1));
-    $('.link', s).textContent = short && ok ? url.replace(/^https?:\/\//, '') : '';
+    const link = $('.link', s); link.textContent = '';
+    if (short && ok) {   // break the typed address before "#", never mid-code
+      const t = url.replace(/^https?:\/\//, ''), cut = t.indexOf('#');
+      link.append(t.slice(0, cut), el('wbr'), t.slice(cut));
+    }
     $('.note', s).textContent = ok ? '' : "Phones can't open this page's address yet. Press S for setup.";
   });
   if ($('#set-base')) {
